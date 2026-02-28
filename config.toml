@@ -1,0 +1,69 @@
+[account]
+api_key = "c1paxu7a77f87wf7"
+access_token = "2tBdbOOJZgsPcnil5YWjAGtaknI5emJQ"
+
+[bot]
+log_dir = "logs"
+state_path = "state.json"
+dry_run = false
+
+[risk_defaults]
+sl = 0.8
+target = 1.6
+trail_at = 0.8
+trail_by = 0.4
+
+[tv]
+slopeBars = 5
+pctScale = 100.0
+rsiLen = 14
+rsiPtsAt45 = 1.0
+buyAngle10 = 25.0  
+buyAngle20 = 10.0
+buyAngleRSI = 45.0
+exitAngle20 = 10.0
+confirmClose = true
+minBuyDiffPct = 1.75
+diff_5_13_threshold = 4.0  # 5-13 EMA diff must be > this value to enter
+reentry_cool_bars = 8     # require last N confirmed bars to have diff < minBuyDiffPct
+contract_nbars = 3
+tsi_long = 50              # TSI Long period
+tsi_short = 25             # TSI Short period
+tsi_siglen = 10            # TSI Signal length
+
+[tv_exit]
+ratchet_levels = [1.75]
+profit_take_pct = 10.0             # Profit target percentage (default 10% for TSI strategy)
+
+[capital]
+total = 100000
+max_deploy = 15000
+slippage_pct = 0.10
+
+[trade]
+scan_both = true
+tiebreak = "FIRST"
+pool_strikes = 5
+price_band_min = 70.0
+price_band_max = 170.0
+
+[limits]
+min_order_gap_sec = 1.0
+square_off_enable = true
+square_off_time = "15:20"
+position_check_interval_sec = 4  # Interval (seconds) when in position for faster exit monitoring (reduced from 5s to 2s for faster exits)
+
+[orders]
+product = "NRML"       # carry overnight
+variety = "regular"    # standard order
+exchange = "NFO"       # options exchange
+autoslice = true       # enable auto slicing for large orders
+manual_slice = true     # enable manual order slicing
+max_order_size = 1800  # maximum quantity per order (NSE NFO freeze limit: 1800 for NIFTY, 1000 for SENSEX)
+smart_rate_limit = true # use smart rate limiting (only delay when approaching 9 orders/second)
+max_slices = 10        # maximum number of slices allowed
+
+[oi]
+filter_enabled = false             # Enable OI change ratio filter for entries (DISABLED)
+change_ratio_threshold = 1.5       # Minimum OI change ratio (1.5x = CE change must be 1.5x PE change for CALL entry, vice versa for PUT)
+logging_enabled = false            # Enable OI data logging every 3 minutes to CSV (logs/oi_data_YYYY-MM-DD.csv) (DISABLED)
