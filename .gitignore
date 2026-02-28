@@ -1,0 +1,6 @@
+
+# Logs / reports
+logs/
+*.csv
+*.xlsx
+
